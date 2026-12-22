@@ -13,15 +13,17 @@ const pool = mysql.createPool({
 });
 
 try {
-  const [rows] = await pool.query("SELECT * FROM job_listings;");
-    console.log('SQL TABLE CONTENTS: '+ rows);
+  //const [insert] = await pool.query("INSERT INTO job_listings (job_id, date_emailed, title, company, redirect_url, first_seen) VALUES (5997111483, NOW(), 'Software Engineer', 'Sittercity', 'https://www.adzuna.com/land/ad/5997111483?se=3qnbbrj58RGdMLHS8Wu_gw&utm_medium=api&utm_source=46edf923&v=617A09DAFAEF87C358E629F01FD10EEC58085738', NOW());");
+  const [rows] = await pool.query("SELECT * FROM job_listings LIMIT 1;");
+    console.log('TABLE CONTENTS: ');
+    console.log(rows);
 } catch (e) {
   console.error(e);
 } finally {
   pool.end();
 }
 
-(async () => {
+/*(async () => {
     try {
         const response = await fetch (`https://api.adzuna.com/v1/api/jobs/us/search/1?app_id=${process.env.adzuna_app_id}&app_key=${process.env.adzuna_api_key}&results_per_page=3&title_only=junior%20software%20developer&full_time=1`);
 
@@ -46,4 +48,4 @@ try {
     } catch (error) {
         console.error(error);
     }
-})();
+})();*/
